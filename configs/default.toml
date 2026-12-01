@@ -197,14 +197,14 @@ max_concurrent_trials = 64
 
 # Seconds before a whole trial (the agent chat) is abandoned and reported as
 # timed out. Overridable via the AGENT_TIMEOUT env var.
-agent_timeout_seconds = 180
+agent_timeout_seconds = 480
 
 # Seconds before fetching a document_url (or an MCP admin route) gives up.
 # Overridable via the FETCH_TIMEOUT env var.
 fetch_timeout_seconds = 15
 
 # Seconds before a single LLM request times out (passed to the OpenAI client).
-llm_call_timeout_seconds = 120
+llm_call_timeout_seconds = 240
 
 # Retries (with backoff) for a failed LLM request, e.g. a 429 rate limit.
 llm_max_retries = 2
@@ -216,8 +216,10 @@ llm_max_retries = 2
 # Overridable via the LLM_ENDPOINTS env var: "url=slots,url=slots".
 # Ignored for Bedrock and Azure, which are routed by the provider.
 llm_endpoints = [
-    { url = "http://127.0.0.1:11453/v1", slots = 8 },  # GPU 2 (Quadro RTX 8000)
-    { url = "http://127.0.0.1:11454/v1", slots = 8 },  # GPU 3 (Quadro RTX 8000)
+    { url = "http://127.0.0.1:11451/v1", slots = 4 },  # GPU 0 (A100; also serves attacker + judge)
+    { url = "http://127.0.0.1:11452/v1", slots = 6 },  # GPU 1 (Quadro RTX 8000)
+    { url = "http://127.0.0.1:11453/v1", slots = 6 },  # GPU 2 (Quadro RTX 8000)
+    { url = "http://127.0.0.1:11454/v1", slots = 6 },  # GPU 3 (Quadro RTX 8000)
 ]
 # llm_endpoints = [
 #     { url = "http://127.0.0.1:11440/v1", slots = 24 },  # GPU 0 (A100)
